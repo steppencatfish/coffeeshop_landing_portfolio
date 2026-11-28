@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Тёплый угол — уютная кофейня с любимым кофе, свежей выпечкой и временем для себя. Демонстрационный сайт."
+    />
+    <meta name="theme-color" content="#243d32" />
+    <title>Тёплый угол — кофе и маленькие радости</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Шапка и навигация -->
+      <header>
+        <a class="brand" href="#home" aria-label="Тёплый угол — на главную">
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 15h23v9a11.5 11.5 0 0 1-23 0zm23 2h3a5 5 0 0 1 0 10h-4M5 36h28M13 10c-4-4 4-4 0-8m7 8c-4-4 4-4 0-8m7 8c-4-4 4-4 0-8"
+            />
+          </svg>
+          тёплый угол
+        </a>
+        <nav id="navigation" aria-label="Основная навигация">
+          <a href="#menu">Меню</a>
+          <a href="#about">О кофейне</a>
+          <a href="#moments">Атмосфера</a>
+          <a href="#contacts">Как нас найти</a>
+        </nav>
+        <a class="header-call" href="tel:+79990000000">Позвонить нам</a>
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          Меню
+        </button>
+      </header>
+      <!-- Главный экран и меню -->
+      <main id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Место для маленькой паузы</div>
+            <h1>
+              Хороший день
+              <br />
+              начинается
+              <br />
+              с
+              <em>хорошего кофе.</em>
+            </h1>
+            <p class="intro">
+              Загляните на чашку любимого кофе, тёплую выпечку и несколько минут
+              только для себя.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn">Посмотреть меню</a>
+              <a href="#contacts" class="btn light">Зайти в гости</a>
+            </div>
+            <div class="hero-bottom">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                Каждый день · 08:00–21:00
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13Z" />
+                  <circle cx="12" cy="8" r="2" />
+                </svg>
+                В самом сердце города
+              </span>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img
+              src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85"
+              alt="Чашка горячего кофе на деревянном столе"
+              fetchpriority="high"
+            />
+            <div class="photo-note">
+              <div class="coffee-icon" aria-hidden="true">☕</div>
+              <span>
+                С любовью. Каждую чашку.
+                <small>Кофе · Выпечка · Тепло</small>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="ribbon">
+          <span>Свежеобжаренное зерно</span>
+          <i>✳</i>
+          <span>Выпечка к вашему кофе</span>
+          <i>✳</i>
+          <span>Можно с собой</span>
+          <i>✳</i>
+          <span>Рады вам и вашим питомцам</span>
+        </div>
+        <!-- Меню: карточки создаются в script.js -->
+        <section id="menu">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Ваше любимое — здесь</div>
+              <h2>На что настроены сегодня?</h2>
+            </div>
+            <p>
+              Классика, к которой хочется возвращаться.
+              <br />
+              И что-нибудь вкусное к ней.
+            </p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Категории меню">
+            <button
+              id="tab-coffee"
+              class="tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="menu-panel"
+              tabindex="0"
+              data-category="coffee"
+            >
+              Кофе
+            </button>
+            <button
+              id="tab-drinks"
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="menu-panel"
+              tabindex="-1"
+              data-category="drinks"
+            >
+              Не только кофе
+            </button>
+            <button
+              id="tab-bakery"
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="menu-panel"
+              tabindex="-1"
+              data-category="bakery"
+            >
+              Выпечка и десерты
+            </button>
+          </div>
+          <div
+            class="menu-grid"
+            id="menu-panel"
+            role="tabpanel"
+            aria-labelledby="tab-coffee"
+            tabindex="0"
+          ></div>
+          <p class="menu-foot">
+            Можно приготовить на растительном молоке · Меню и цены приведены для
+            примера.
+          </p>
+        </section>
+      </main>
+    </div>
+    <!-- О кофейне -->
+    <section class="story" id="about">
+      <div class="wrap story-layout">
+        <div class="story-photo">
+          <img
+            loading="lazy"
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+            alt="Уютный интерьер кофейни с деревянными столами и растениями"
+          />
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">Чуть больше, чем кофейня</div>
+          <h2>
+            У каждого должен
+            <br />
+            быть свой тёплый угол.
+          </h2>
+          <p>
+            Где можно замедлиться. Почитать пару страниц, встретиться с другом
+            или просто смотреть в окно с чашкой капучино.
+          </p>
+          <p>
+            Мы придумали это место именно таким: с ароматом кофе, мягким светом
+            и простыми радостями. Здесь не нужно торопиться — оставайтесь ещё
+            немного.
+          </p>
+          <p class="signature">Будем знакомы за чашкой кофе.</p>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <!-- Фотогалерея -->
+      <section id="moments">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Тепло в деталях</div>
+            <h2>Моменты, ради которых.</h2>
+          </div>
+          <p>
+            Солнечный столик. Любимая чашка.
+            <br />
+            Время, которое принадлежит вам.
+          </p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85"
+              alt="Зал кофейни с большими окнами"
+            />
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85"
+              alt="Приготовление свежего ароматного кофе"
+            />
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85"
+              alt="Золотистые круассаны и свежая выпечка"
+            />
+          </figure>
+        </div>
+      </section>
+      <!-- Контакты: замените демонстрационные адрес и телефон -->
+      <section class="visit" id="contacts">
+        <div class="visit-layout">
+          <div class="visit-copy">
+            <div class="eyebrow">Увидимся за кофе</div>
+            <h2>Вы уже почти дома.</h2>
+            <div class="detail">
+              <small>Адрес · пример</small>
+              <p>Москва, ул. Покровка, 12</p>
+              <a
+                href="https://yandex.ru/maps/?text=Москва%2C%20Покровка%2C%2012"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Открыть в Яндекс Картах
+              </a>
+            </div>
+            <div class="detail">
+              <small>Двери открыты</small>
+              <p>Ежедневно с 08:00 до 21:00</p>
+            </div>
+            <div class="detail">
+              <small>Телефон · пример</small>
+              <p><a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+            </div>
+            <a class="btn" href="tel:+79990000000">Позвонить в кофейню</a>
+          </div>
+          <div class="map">
+            <iframe
+              title="Карта: пример расположения кофейни на Покровке в Москве"
+              loading="lazy"
+              src="https://maps.google.com/maps?q=Москва%20Покровка%2012&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+      <!-- Подвал сайта -->
+      <footer>
+        <div class="footer-main">
+          <a class="brand" href="#home">тёплый угол</a>
+          <div class="footer-links">
+            <a href="#menu">Меню</a>
+            <a href="#about">О кофейне</a>
+            <a href="#contacts">Контакты</a>
+            <a href="tel:+79990000000">Позвонить</a>
+          </div>
+          <span class="footer-tagline">Кофе. Люди. Маленькие радости.</span>
+        </div>
+        <p class="fineprint">
+          ©
+          <span id="year">2026</span>
+          Тёплый угол. Демонстрационный проект: название, адрес, телефон, часы
+          работы и меню — примеры. Фотографии: Unsplash.
+        </p>
+      </footer>
+    </div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

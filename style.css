@@ -1,0 +1,702 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+/* Цвета и базовые стили */
+:root {
+  --paper: #f7f5ef;
+  --green: #243d32;
+  --muted: #697168;
+  --line: #dcded5;
+  --accent: #dfb982;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--green);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+::selection {
+  background: #dfb982;
+}
+.wrap {
+  width: min(1280px, calc(100% - 96px));
+  margin: auto;
+}
+/* Шапка сайта и навигация */
+header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+}
+.brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.brand svg {
+  width: 35px;
+  height: 35px;
+}
+nav {
+  display: flex;
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a:hover,
+.footer-links a:hover {
+  color: #9a6733;
+}
+.header-call {
+  font-size: 14px;
+  border: 1px solid #b7beb1;
+  padding: 11px 20px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+/* Главный экран */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 65px;
+  padding: 58px 0 68px;
+  align-items: center;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow:before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: currentColor;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(52px, 5.4vw, 78px);
+  line-height: 1.1;
+  letter-spacing: -2.8px;
+  margin: 27px 0;
+}
+h1 em {
+  font-weight: 500;
+  color: #96734e;
+}
+.intro {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 31px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  background: var(--green);
+  color: white;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.btn:hover {
+  background: #385745;
+  transform: translateY(-2px);
+}
+.btn.light {
+  background: transparent;
+  color: var(--green);
+  border-color: #bac1b5;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-bottom {
+  display: flex;
+  gap: 25px;
+  margin-top: 39px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-bottom span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.hero-bottom svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--green);
+  fill: none;
+}
+.hero-photo {
+  height: 565px;
+  border-radius: 150px 5px 5px 5px;
+  position: relative;
+}
+.hero-photo > img {
+  border-radius: inherit;
+}
+.photo-note {
+  position: absolute;
+  bottom: 27px;
+  left: -27px;
+  background: var(--paper);
+  padding: 19px 26px;
+  box-shadow: 0 8px 30px #10281b15;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  transform: rotate(-3deg);
+}
+.photo-note span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.photo-note small {
+  display: block;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+.coffee-icon {
+  font-size: 31px;
+}
+.ribbon {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 21px 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ribbon i {
+  font-style: normal;
+  color: #b39a76;
+}
+section {
+  padding: 87px 0;
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 31px;
+}
+h2 {
+  font-size: 46px;
+  letter-spacing: -1.4px;
+  line-height: 1.2;
+  margin: 15px 0 0;
+}
+.section-head p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 310px;
+  margin: 0;
+}
+/* Категории и карточки меню */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 9px 23px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 23px;
+}
+.menu-card[hidden] {
+  display: none;
+}
+.menu-image {
+  height: 255px;
+  background: #e8e2d8;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+.menu-image img {
+  transition: transform 0.4s;
+}
+.menu-card:hover img {
+  transform: scale(1.045);
+}
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--paper);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.item-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+  gap: 8px;
+}
+.item-title h3 {
+  font-size: 23px;
+  margin: 0;
+}
+.price {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.menu-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.menu-foot {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 25px 0 0;
+}
+/* О кофейне */
+.story {
+  background: #eaece3;
+  padding: 70px 0;
+}
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 88px;
+  align-items: center;
+}
+.story-photo {
+  height: 440px;
+  position: relative;
+}
+.story-photo img {
+  border-radius: 5px 5px 100px 5px;
+}
+.story-copy h2 {
+  margin-bottom: 25px;
+}
+.story-copy p {
+  font-size: 14px;
+  color: #646e61;
+  max-width: 440px;
+}
+.story-copy .signature {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--green);
+  margin-top: 28px;
+}
+/* Фотогалерея */
+.gallery {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 1fr;
+  gap: 20px;
+}
+.gallery figure {
+  margin: 0;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.gallery figure:nth-child(2) {
+  margin-top: 35px;
+  height: 305px;
+}
+.gallery img {
+  transition: transform 0.4s;
+}
+.gallery figure:hover img {
+  transform: scale(1.04);
+}
+/* Контакты и карта */
+.visit {
+  padding-top: 0;
+}
+.visit-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.visit-copy {
+  padding: 46px;
+}
+.visit h2 {
+  font-size: 39px;
+  margin-bottom: 27px;
+}
+.detail {
+  margin: 20px 0;
+}
+.detail small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 5px;
+}
+.detail p {
+  font-size: 15px;
+  margin: 0;
+}
+.detail a:hover {
+  text-decoration: underline;
+}
+.visit .btn {
+  margin-top: 8px;
+}
+.map {
+  min-height: 435px;
+  background: #e9e6dd;
+}
+.map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 435px;
+  border: 0;
+  display: block;
+  filter: saturate(0.55);
+}
+/* Подвал */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 23px;
+}
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer-links {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+}
+.fineprint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.menu-toggle {
+  display: none;
+}
+.empty-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b47b39;
+  outline-offset: 5px;
+}
+/* Адаптация под размеры экрана */
+@media (min-width: 1500px) {
+  .hero {
+    gap: 100px;
+  }
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: calc(100% - 48px);
+  }
+  nav {
+    gap: 18px;
+  }
+  .hero {
+    gap: 35px;
+  }
+  .hero-photo {
+    height: 510px;
+  }
+  h1 {
+    font-size: 60px;
+  }
+  .hero-bottom {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .menu-grid {
+    gap: 15px;
+  }
+  .menu-image {
+    height: 210px;
+  }
+  .item-title {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .story-layout {
+    gap: 40px;
+  }
+  .visit-copy {
+    padding: 30px;
+  }
+  .gallery figure {
+    height: 280px;
+  }
+  .gallery figure:nth-child(2) {
+    height: 245px;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  header {
+    height: 80px;
+    position: relative;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .header-call {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+    border: 1px solid var(--line);
+    background: transparent;
+    padding: 7px 12px;
+    border-radius: 3px;
+    color: var(--green);
+    font-size: 14px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 79px;
+    left: -18px;
+    right: -18px;
+    padding: 22px;
+    background: var(--paper);
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+  }
+  nav.open {
+    display: flex;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 34px 0 40px;
+    gap: 35px;
+  }
+  h1 {
+    font-size: 57px;
+    letter-spacing: -2px;
+    margin: 20px 0;
+  }
+  .intro {
+    font-size: 15px;
+  }
+  .hero-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .hero-photo {
+    height: 410px;
+    border-top-left-radius: 110px;
+    margin-left: 12px;
+  }
+  .photo-note {
+    left: -12px;
+    bottom: 20px;
+    padding: 14px 20px;
+  }
+  .ribbon {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ribbon i {
+    display: none;
+  }
+  section {
+    padding: 53px 0;
+  }
+  .section-head {
+    display: block;
+  }
+  .section-head p {
+    margin-top: 18px;
+  }
+  h2 {
+    font-size: 37px;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 27px;
+  }
+  .menu-image {
+    height: 220px;
+  }
+  .item-title h3 {
+    font-size: 21px;
+  }
+  .menu-card p {
+    font-size: 12px;
+  }
+  .story {
+    padding: 40px 0;
+  }
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .story-photo {
+    height: 340px;
+  }
+  .story-copy h2 {
+    margin-bottom: 20px;
+  }
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .gallery figure,
+  .gallery figure:nth-child(2) {
+    height: 240px;
+    margin: 0;
+  }
+  .gallery figure:last-child {
+    grid-column: 1/-1;
+    height: 260px;
+  }
+  .visit-layout {
+    grid-template-columns: 1fr;
+  }
+  .visit-copy {
+    padding: 28px;
+  }
+  .map,
+  .map iframe {
+    min-height: 330px;
+  }
+  .footer-main {
+    align-items: start;
+    flex-direction: column;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  h1 {
+    font-size: 49px;
+  }
+  .menu-image {
+    height: 180px;
+  }
+  .btn {
+    padding: 13px 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+  }
+}
+.footer-tagline {
+  font-size: 12px;
+  color: var(--muted);
+}
