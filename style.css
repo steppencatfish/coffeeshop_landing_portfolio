@@ -44,7 +44,7 @@ img {
 }
 /* Шапка сайта и навигация */
 header {
-  height: 100px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -66,7 +66,7 @@ header {
 nav {
   display: flex;
   gap: 34px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 nav a:hover,
@@ -79,13 +79,18 @@ nav a:hover,
   padding: 11px 20px;
   border-radius: 4px;
   white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.header-call:hover {
+  background-color: #e6ebe0;
+  border-color: var(--green);
 }
 /* Главный экран */
 .hero {
   display: grid;
   grid-template-columns: 1fr 1.04fr;
   gap: 65px;
-  padding: 58px 0 68px;
+  padding: 26px 0 68px;
   align-items: center;
 }
 .eyebrow {
@@ -393,17 +398,17 @@ h2 {
 }
 .visit-layout {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  background: #eeebe2;
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
 }
-.visit-copy {
-  padding: 46px;
-}
+.visit-layout { padding: clamp(24px, 4vw, 46px); }
 .visit h2 {
   font-size: 39px;
-  margin-bottom: 27px;
+  margin-bottom: 0;
 }
 .detail {
   margin: 20px 0;
@@ -425,18 +430,6 @@ h2 {
 }
 .visit .btn {
   margin-top: 8px;
-}
-.map {
-  min-height: 435px;
-  background: #e9e6dd;
-}
-.map iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 435px;
-  border: 0;
-  display: block;
-  filter: saturate(0.55);
 }
 /* Подвал */
 footer {
@@ -487,7 +480,7 @@ button:focus-visible {
     gap: 18px;
   }
   .hero {
-    gap: 35px;
+    gap: 24px;
   }
   .hero-photo {
     height: 510px;
@@ -513,9 +506,6 @@ button:focus-visible {
   .story-layout {
     gap: 40px;
   }
-  .visit-copy {
-    padding: 30px;
-  }
   .gallery figure {
     height: 280px;
   }
@@ -528,7 +518,7 @@ button:focus-visible {
     width: calc(100% - 36px);
   }
   header {
-    height: 80px;
+    height: 64px;
     position: relative;
   }
   .brand {
@@ -552,7 +542,7 @@ button:focus-visible {
   nav {
     display: none;
     position: absolute;
-    top: 79px;
+    top: 100%;
     left: -18px;
     right: -18px;
     padding: 22px;
@@ -566,13 +556,13 @@ button:focus-visible {
   }
   .hero {
     grid-template-columns: 1fr;
-    padding: 34px 0 40px;
-    gap: 35px;
+    padding: 20px 0 40px;
+    gap: 24px;
   }
   h1 {
-    font-size: 57px;
+    font-size: clamp(38px, 11.2vw, 51px);
     letter-spacing: -2px;
-    margin: 20px 0;
+    margin: 16px 0;
   }
   .intro {
     font-size: 15px;
@@ -656,13 +646,6 @@ button:focus-visible {
   .visit-layout {
     grid-template-columns: 1fr;
   }
-  .visit-copy {
-    padding: 28px;
-  }
-  .map,
-  .map iframe {
-    min-height: 330px;
-  }
   .footer-main {
     align-items: start;
     flex-direction: column;
@@ -677,7 +660,7 @@ button:focus-visible {
 }
 @media (max-width: 380px) {
   h1 {
-    font-size: 49px;
+    font-size: clamp(36px, 11.2vw, 42px);
   }
   .menu-image {
     height: 180px;

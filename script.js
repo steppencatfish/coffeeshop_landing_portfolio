@@ -1,13 +1,13 @@
-// Фотографии для карточек меню: идентификаторы Unsplash.
+// Фотографии для карточек меню: локальные файлы.
 const photos = {
-  coffee: "photo-1510707577719-ae7c14805e3a",
-  latte: "photo-1461023058943-07fcbe16d735",
-  cap: "photo-1572442388796-11668a67e53d",
-  flat: "photo-1534778101976-62847782c213",
-  tea: "photo-1544787219-7f47ccb76574",
-  cocoa: "photo-1542990253-0b8be5b5ed0d",
-  croissant: "photo-1555507036-ab1f4038808a",
-  cake: "photo-1533134242443-d4fd215305ad",
+  coffee: "img/americano.jpg",
+  latte: "img/latte.jpg",
+  cap: "img/cappuccino.jpg",
+  flat: "img/flat-white.jpg",
+  tea: "img/tea.jpg",
+  cocoa: "img/cocoa.jpg",
+  croissant: "img/pastries.jpg",
+  cake: "img/cheesecake.jpg",
 };
 
 // Данные меню. Здесь можно менять товары, описания и цены.
@@ -21,9 +21,9 @@ const items = {
       tag: "Любимый",
     },
     {
-      name: "Латте",
+      name: "Айс-латте",
       price: "280 ₽",
-      description: "Мягкий, сливочный · 300 мл",
+      description: "Молоко, эспрессо и лёд · 300 мл",
       photo: "latte",
       tag: "",
     },
@@ -86,7 +86,7 @@ function showCategory(category) {
           <article class="menu-card">
             <div class="menu-image">
               <img
-                src="https://images.unsplash.com/${photos[photo]}?auto=format&fit=crop&w=650&q=80"
+                src="${photos[photo]}"
                 alt="${name}"
                 loading="lazy"
               >
